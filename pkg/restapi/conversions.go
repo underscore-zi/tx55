@@ -21,15 +21,16 @@ func ToUserJSON(user *models.User) *UserJSON {
 		return nil
 	}
 	return &UserJSON{
-		ID:          user.ID,
-		CreatedAt:   user.CreatedAt,
-		UpdatedAt:   user.UpdatedAt,
-		DeletedAt:   user.DeletedAt.Time,
-		DisplayName: types.BytesToString(user.DisplayName),
-		HasEmblem:   user.HasEmblem,
-		EmblemText:  types.BytesToString(user.EmblemText),
-		OverallRank: user.OverallRank,
-		WeeklyRank:  user.WeeklyRank,
+		ID:             user.ID,
+		CreatedAt:      user.CreatedAt,
+		UpdatedAt:      user.UpdatedAt,
+		DeletedAt:      user.DeletedAt.Time,
+		DisplayName:    types.BytesToString(user.DisplayName),
+		HasEmblem:      user.HasEmblem,
+		EmblemText:     types.BytesToString(user.EmblemText),
+		HasKojimaVoice: user.HasKojimaVoice,
+		OverallRank:    user.OverallRank,
+		WeeklyRank:     user.WeeklyRank,
 	}
 }
 

@@ -110,11 +110,12 @@ type UserJSON struct {
 	UpdatedAt time.Time `json:"updated_at"`
 	DeletedAt time.Time `json:"deleted_at"`
 
-	DisplayName string `json:"display_name"`
-	HasEmblem   bool   `json:"has_emblem"`
-	EmblemText  string `json:"emblem_text"`
-	OverallRank uint   `json:"overall_rank"`
-	WeeklyRank  uint   `json:"weekly_rank"`
+	DisplayName    string `json:"display_name"`
+	HasEmblem      bool   `json:"has_emblem"`
+	EmblemText     string `json:"emblem_text"`
+	HasKojimaVoice bool   `json:"has_kojima_voice"`
+	OverallRank    uint   `json:"overall_rank"`
+	WeeklyRank     uint   `json:"weekly_rank"`
 }
 
 type UserSettingsJSON struct {

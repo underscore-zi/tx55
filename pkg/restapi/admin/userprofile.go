@@ -100,6 +100,8 @@ func UpdateProfile(c *gin.Context) {
 type ArgsUpdateEmblem struct {
 	HasEmblem  bool   `json:"has_emblem"`
 	EmblemText string `json:"emblem_text"`
+	// Optional, unchanged when omitted
+	HasKojimaVoice *bool `json:"has_kojima_voice"`
 }
 
 // UpdateEmblem godoc
@@ -139,13 +141,18 @@ func UpdateEmblem(c *gin.Context) {
 		return
 	}
 
+	updates := map[string]interface{}{
+		"has_emblem":  args.HasEmblem,
+		"emblem_text": emblemText,
+	}
+	if args.HasKojimaVoice != nil {
+		updates["has_kojima_voice"] = *args.HasKojimaVoice
+	}
+
 	db := c.MustGet("db").(*gorm.DB)
 	if tx := db.Model(&models.User{
 		Model: gorm.Model{ID: userID},
-	}).Updates(map[string]interface{}{
-		"has_emblem":  args.HasEmblem,
-		"emblem_text": emblemText,
-	}); tx.Error != nil {
+	}).Updates(updates); tx.Error != nil {
 		c.MustGet("logger").(logrus.FieldLogger).WithError(tx.Error).WithFields(logrus.Fields{
 			"target_user": userID,
 			"admin_id":    c.MustGet("admin_id"),
