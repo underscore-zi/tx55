@@ -2509,6 +2509,10 @@ const docTemplate = `{
                 },
                 "has_emblem": {
                     "type": "boolean"
+                },
+                "has_kojima_voice": {
+                    "description": "Optional, unchanged when omitted",
+                    "type": "boolean"
                 }
             }
         },
@@ -3117,6 +3121,9 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "has_emblem": {
+                    "type": "boolean"
+                },
+                "has_kojima_voice": {
                     "type": "boolean"
                 },
                 "id": {

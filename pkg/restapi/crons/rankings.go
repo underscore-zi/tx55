@@ -52,23 +52,25 @@ func ClearWeeklyStats(db *gorm.DB) {
 func AwardChampion(db *gorm.DB) {
 	emblemText := "Champion"
 
+	// UpdateColumns leaves updated_at alone, the game reads it as the last login
+
 	// Find and clear the old chamption
 	var oldChampion, newChampion models.User
 	if err := db.Model(&models.User{}).Where("emblem_text = ?", emblemText).First(&oldChampion).Error; err != nil {
 		l.WithError(err).Error("failed to find oldChampion")
-	} else {
-		db.Model(oldChampion).Updates(map[string]interface{}{
-			"has_emblem":  false,
-			"emblem_text": "",
-		})
+	} else if err := db.Model(&models.User{}).Where("emblem_text = ?", emblemText).UpdateColumns(map[string]interface{}{
+		"has_emblem":  false,
+		"emblem_text": "",
+	}).Error; err != nil {
+		l.WithError(err).Error("failed to clear the old champion")
 	}
 
 	// Now find the new champion, but don't give it to the same user who had it last week
-	if err := db.Model(&models.User{}).Order("weekly_rank desc").Where("id != ? AND NOT has_emblem", oldChampion.ID).First(&newChampion).Error; err != nil {
+	if err := db.Model(&models.User{}).Order("weekly_rank asc").Where("weekly_rank > 0 AND id != ? AND NOT has_emblem", oldChampion.ID).First(&newChampion).Error; err != nil {
 		l.WithError(err).Error("failed to find a new champion")
 		return
 	}
-	db.Model(&newChampion).Updates(map[string]interface{}{
+	db.Model(&newChampion).UpdateColumns(map[string]interface{}{
 		"has_emblem":  true,
 		"emblem_text": emblemText,
 	})

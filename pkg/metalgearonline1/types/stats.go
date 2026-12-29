@@ -121,10 +121,17 @@ type GameTypeStatsWithRank struct {
 	Rank  uint32            `json:"rank"`
 }
 
+type EmblemFlags uint16
+
+const (
+	EmblemLogo        EmblemFlags = 1 << 0
+	EmblemKojimaVoice EmblemFlags = 1 << 1
+)
+
 type PlayerOverview struct {
 	UserID          UserID
 	DisplayName     [16]byte
-	Emblem          uint16
+	Emblem          EmblemFlags
 	U1              uint16
 	EmblemText      [16]byte
 	U2              [4]uint16
@@ -139,7 +146,13 @@ func (p *PlayerOverview) FillDisplayName(displayName []byte) {
 
 func (p *PlayerOverview) FillEmblem(hasEmblem bool, emblemText []byte) {
 	if hasEmblem {
-		p.Emblem = 1
+		p.Emblem |= EmblemLogo
 		copy(p.EmblemText[:], emblemText)
+	}
+}
+
+func (p *PlayerOverview) FillKojimaVoice(hasKojimaVoice bool) {
+	if hasKojimaVoice {
+		p.Emblem |= EmblemKojimaVoice
 	}
 }

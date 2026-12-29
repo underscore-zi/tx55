@@ -24,6 +24,7 @@ type User struct {
 	Password          string `gorm:"type:varchar(128)"`
 	HasEmblem         bool
 	EmblemText        []byte `gorm:"size:16"`
+	HasKojimaVoice    bool   `gorm:"not null;default:false"`
 	OverallRank       uint
 	WeeklyRank        uint
 	VsRating          uint
@@ -98,6 +99,7 @@ func (u *User) PlayerOverview() *types.PlayerOverview {
 
 	o.FillDisplayName(u.DisplayName)
 	o.FillEmblem(u.HasEmblem, u.EmblemText)
+	o.FillKojimaVoice(u.HasKojimaVoice)
 	return &o
 }
 
